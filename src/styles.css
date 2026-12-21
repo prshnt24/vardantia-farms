@@ -103,7 +103,7 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
   line-height: 1.2;
 }
 .tag strong { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
-.product-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1.1rem; min-height: 3.25rem; }
+.product-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; margin-top: 1.1rem; min-height: 3.25rem; }
 .product h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .stock { font-size: 0.95rem; }
 .stock-available { color: var(--leaf-dark); }
@@ -146,9 +146,7 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
 /* Flowers */
 .flowers { padding-top: 0; }
 .flowers-intro { max-width: 60ch; margin-top: 0.75rem; }
-.flower-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem; margin-top: 2rem; }
-.flower-grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; }
-.flowers-note { margin-top: 1.25rem; color: var(--ink-soft); }
+.flowers .product-photo img { aspect-ratio: 4 / 5; }
 
 /* Visit */
 .visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 3rem; margin-top: 2rem; }

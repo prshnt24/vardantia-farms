@@ -7,12 +7,6 @@ import Stepper from './Stepper.jsx'
 
 const telLink = `tel:${farm.phone.replace(/[^+\d]/g, '')}`
 const photo = (file) => `${import.meta.env.BASE_URL}photos/${file}`
-const flowers = [
-  { file: 'flowers-1.jpg', alt: 'Bouquet of pink dahlias, purple hydrangea and ferns in kraft paper' },
-  { file: 'flowers-2.jpg', alt: 'Bouquet of magenta dahlias, blue hydrangea and agapanthus in kraft paper' },
-  { file: 'flowers-3.jpg', alt: 'Bouquet of white agapanthus, white hydrangea and ferns in kraft paper' },
-  { file: 'flowers-4.jpg', alt: 'Bouquet of yellow alstroemeria, blue hydrangea and greenery in kraft paper' },
-]
 const availabilityText = { available: 'Available', limited: 'Limited stock', out: 'Out of stock' }
 
 function Product({ product, qty, onChange }) {
@@ -21,7 +15,7 @@ function Product({ product, qty, onChange }) {
   return (
     <li className={`product ${out ? 'is-out' : ''}`}>
       <div className="product-photo">
-        <img src={photo(product.photo)} alt={name} width="720" height="540" loading="lazy" />
+        <img src={photo(product.photo)} alt={name} width="720" height={product.group === 'flowers' ? 900 : 540} loading="lazy" />
         <p className="tag">
           <strong>{money(price)}</strong> <span>per {unit}</span>
         </p>
@@ -100,7 +94,7 @@ export default function App() {
         <section id="vegetables" className="section">
           <h2>Today’s vegetables</h2>
           <ul className="products">
-            {products.map((p) => (
+            {products.filter((p) => p.group !== 'flowers').map((p) => (
               <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} />
             ))}
           </ul>
@@ -109,17 +103,14 @@ export default function App() {
         <section id="flowers" className="section flowers">
           <h2>Handpicked flowers</h2>
           <p className="flowers-intro">
-            We also sell flowers, picked by hand. These are a few of our bouquets. What we have changes with the
-            season, so ask us what’s in bloom at the market, when you collect, or by phone.
+            We also sell flowers, picked by hand, for {money(products.find((p) => p.group === 'flowers').price)} a bouquet. What we have changes with the season, so
+            ask us what’s in bloom at the market, when you collect, or by phone.
           </p>
-          <ul className="flower-grid">
-            {flowers.map((f) => (
-              <li key={f.file}>
-                <img src={photo(f.file)} alt={f.alt} width="600" height="800" loading="lazy" />
-              </li>
+          <ul className="products">
+            {products.filter((p) => p.group === 'flowers').map((p) => (
+              <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} />
             ))}
           </ul>
-          <p className="flowers-note">Sample bouquets. Flowers aren’t on the order form, so call {farm.phone} to ask.</p>
         </section>
 
         <section id="order" className="order-section">
