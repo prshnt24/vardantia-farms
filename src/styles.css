@@ -143,6 +143,13 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
 .confirmation > p, .confirmation > ul { margin-top: 1rem; }
 .confirmation .button { margin-top: 1.5rem; }
 
+/* Flowers */
+.flowers { padding-top: 0; }
+.flowers-intro { max-width: 60ch; margin-top: 0.75rem; }
+.flower-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+.flower-grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; }
+.flowers-note { margin-top: 1.25rem; color: var(--ink-soft); }
+
 /* Visit */
 .visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 3rem; margin-top: 2rem; }
 .visit h3 { font-size: 1.25rem; font-weight: 700; }
