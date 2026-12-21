@@ -1,0 +1,14 @@
+These photos come from Wikimedia Commons. All are public domain or CC0, so no attribution is required.
+To use your own farm photos, replace the files here and keep the same file names.
+
+tomato.jpg        https://commons.wikimedia.org/wiki/File:Tomatoes_1400x1050.jpg
+potato.jpg        https://commons.wikimedia.org/wiki/File:Russet_potato_cultivar_with_sprouts.jpg
+onion.jpg         https://commons.wikimedia.org/wiki/File:Am_image_of_onions_009.jpg
+carrot.jpg        https://commons.wikimedia.org/wiki/File:Fresh_Carrots.jpg
+spinach.jpg       https://commons.wikimedia.org/wiki/File:Jeunes_pousses_d%27%C3%A9pinards.jpg
+cauliflower.jpg   https://commons.wikimedia.org/wiki/File:Cauliflower_(20240215).jpg
+okra.jpg          https://commons.wikimedia.org/wiki/File:0003Stacks_of_okra_fruits_02.jpg
+eggplant.jpg      https://commons.wikimedia.org/wiki/File:Eggplant_vegetable_aubergines.jpg
+capsicum.jpg      https://commons.wikimedia.org/wiki/File:Green_bell_pepper_pile.jpg
+cucumber.jpg      https://commons.wikimedia.org/wiki/File:Cucumbers_(Unsplash).jpg
+hero.jpg          https://commons.wikimedia.org/wiki/File:L%C3%A9gumes_02.jpg
