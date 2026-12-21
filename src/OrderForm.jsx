@@ -124,7 +124,7 @@ export default function OrderForm({ lines, total, setQty, sentOrder, onSent }) {
           <Field label="Name" autoComplete="name" required {...bind('name')} />
           <Field label="Phone" type="tel" autoComplete="tel" required {...bind('phone')} />
           <Field label="Email (optional)" type="email" autoComplete="email" {...bind('email')} />
-          <Field label="Notes (optional)" multiline rows={3} placeholder="Your address, a preferred day, or anything else" {...bind('notes')} />
+          <Field label="Notes (optional)" multiline rows={3} placeholder="Collection place (Pukekohe or Manurewa), day, flowers, or anything else" {...bind('notes')} />
           <input type="checkbox" name="botcheck" className="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <button className="button" type="submit">{sending ? 'Sending order…' : 'Send order'}</button>
           <p className="hint">No payment is taken here. We’ll contact you to confirm your order.</p>

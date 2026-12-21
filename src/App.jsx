@@ -52,7 +52,7 @@ export default function App() {
       <header className="site-header">
         <a className="brand" href="#top">{farm.name}</a>
         <nav aria-label="Main">
-          <a href="#about">About</a>
+          <a className="nav-extra" href="#about">About</a>
           <a href="#vegetables">Vegetables</a>
           <a href="#order">Order</a>
           <a href="#contact">Contact</a>
@@ -84,6 +84,10 @@ export default function App() {
               <h3>Naturally grown</h3>
               <p>Everything is grown the natural way, the way vegetables are meant to be.</p>
             </li>
+            <li>
+              <h3>Handpicked flowers</h3>
+              <p>We sell handpicked flowers too. Ask us what’s in bloom at the market or when you collect.</p>
+            </li>
           </ul>
         </section>
 
@@ -108,8 +112,18 @@ export default function App() {
               <h3>Pukekohe Farmers Market</h3>
               <p>
                 You can find our stall at Pukekohe Farmers Market every Saturday morning, in the Massey Avenue /
-                Roulston Street area. We’re usually there from 8:00 am to 12:00 pm.
+                Roulston Street area. We’re there from 7:00 am to midday.
               </p>
+            </div>
+            <div>
+              <h3>Collect your order</h3>
+              <p>Collect from Pukekohe or Manurewa, Friday to Sunday:</p>
+              <dl className="times">
+                <div><dt>Friday</dt><dd>5:00 pm to 8:00 pm</dd></div>
+                <div><dt>Saturday</dt><dd>12:30 pm to 8:00 pm</dd></div>
+                <div><dt>Sunday</dt><dd>10:00 am to 3:00 pm</dd></div>
+              </dl>
+              <p>Tell us which place suits you in the notes when you order.</p>
             </div>
             <div>
               <h3>Visit our farm</h3>

@@ -144,9 +144,12 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
 .confirmation .button { margin-top: 1.5rem; }
 
 /* Visit */
-.visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 3rem; margin-top: 2rem; }
+.visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 3rem; margin-top: 2rem; }
 .visit h3 { font-size: 1.25rem; font-weight: 700; }
 .visit p { margin-top: 0.4rem; max-width: 40ch; }
+.times { margin: 0.75rem 0; max-width: 24rem; }
+.times div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+.times dt { font-weight: 600; }
 
 /* Contact */
 .contact { background: var(--ink); color: #fff; }
@@ -178,6 +181,9 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
   .hero, .order-grid { grid-template-columns: minmax(0, 1fr); }
   .hero img { order: 0; min-height: 0; height: auto; aspect-ratio: 16 / 10; }
   .hero-text { padding: 2rem var(--gutter) 2.5rem; }
+}
+@media (max-width: 36rem) {
+  .nav-extra { display: none; }
 }
 @media (max-width: 26rem) {
   .brand { font-size: 1.05rem; }
