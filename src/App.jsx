@@ -70,25 +70,31 @@ export default function App() {
         </section>
 
         <section id="about" className="section about">
-          <h2>Fresh from our farm, grown naturally</h2>
-          <ul className="promises">
-            <li>
-              <h3>Fresh</h3>
-              <p>Our vegetables come straight from our farm, so you get them at their best.</p>
-            </li>
-            <li>
-              <h3>No pesticides</h3>
-              <p>We don’t use pesticides or chemical sprays on anything we grow.</p>
-            </li>
-            <li>
-              <h3>Naturally grown</h3>
-              <p>Everything is grown the natural way, the way vegetables are meant to be.</p>
-            </li>
-            <li>
-              <h3>Handpicked flowers</h3>
-              <p>We sell handpicked flowers too. Ask us what’s in bloom at the market or when you collect.</p>
-            </li>
-          </ul>
+          <h2>About us</h2>
+          <div className="about-text">
+            <p className="lede">
+              At Verdantia Farms, we are a family-run farm passionate about growing, harvesting and supplying fresh
+              produce straight from our farm to your table.
+            </p>
+            <p>
+              Our vegetables are grown with care, without sprays or pesticides, bringing you fresh, wholesome goodness.
+              From radishes, spinach, pak choi and coriander to a variety of seasonal vegetables, we have plenty to
+              offer.
+            </p>
+            <p>
+              We also offer farm-fresh eggs from our own chickens and beautiful flower bouquets, handpicked from our
+              farmhouse garden.
+            </p>
+            <p>
+              As growers and suppliers, we take pride in sharing the goodness of our farm with freshness, care and a
+              personal touch.
+            </p>
+            <p>
+              Visit us at Pukekohe Farmers Market every Saturday from 7:00 am to 12:00 pm, or contact us to arrange
+              collection from Manurewa.
+            </p>
+            <p>Thank you for supporting our little family farm and being part of our journey.</p>
+          </div>
         </section>
 
         <section id="vegetables" className="section">
