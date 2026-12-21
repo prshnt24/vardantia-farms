@@ -2,7 +2,7 @@
 // Values marked REPLACE are placeholders. `npm run build` warns while any remain.
 
 export const farm = {
-  name: 'Vardantia Farms',
+  name: 'Verdantia Farms',
 
   // Shown in the Contact section and used for the "call" and "email" links.
   phone: '+64 21 107 3237',

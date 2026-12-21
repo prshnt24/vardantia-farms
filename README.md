@@ -1,4 +1,4 @@
-# Vardantia Farms website
+# Verdantia Farms website
 
 A React (Vite) site. Customers see the vegetables, choose quantities, fill in a short form, and see a confirmation. Each order is emailed to you. There are no accounts and no payments.
 
