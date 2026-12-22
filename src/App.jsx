@@ -64,7 +64,7 @@ export default function App() {
           <img src={photo('hero.jpg')} alt="" width="1920" height="1080" fetchPriority="high" />
           <div className="hero-text">
             <h1>Fresh produce from {farm.name}</h1>
-            <p>Pick what you need and send us your order. You don’t need an account, and you don’t pay online.</p>
+            <p>Fresh, naturally grown produce with no sprays or pesticides. Pick what you need and send us your order. No account, and no online payment.</p>
             <a className="button" href="#vegetables">Choose produce</a>
           </div>
         </section>
@@ -187,6 +187,17 @@ export default function App() {
           <span className="order-bar-action">Review order</span>
         </a>
       )}
+      <a
+        className={`wa-float ${lines.length > 0 ? 'is-lifted' : ''}`}
+        href={whatsappLink(`Hi ${farm.name}, I have a question.`)}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor">
+          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3 4.1c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5H9Z" />
+        </svg>
+        <span>WhatsApp us</span>
+      </a>
     </>
   )
 }

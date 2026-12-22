@@ -187,6 +187,28 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
 .order-bar strong { font-size: 1.25rem; }
 .order-bar-action { text-decoration: underline; font-weight: 650; }
 
+/* Floating WhatsApp chat button */
+.wa-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.1rem 0.75rem 0.9rem;
+  border-radius: 999px;
+  background: #1a7f4b;
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0 0 0 2px #fff, 0 4px 14px rgb(0 0 0 / 0.3);
+  transition: bottom 0.2s;
+}
+.wa-float:hover { background: #146b3e; }
+.wa-float:focus-visible { outline-color: var(--tag); outline-offset: 4px; }
+.wa-float.is-lifted { bottom: 4.6rem; }
+
 @media (max-width: 48rem) {
   .hero, .order-grid { grid-template-columns: minmax(0, 1fr); }
   .hero img { order: 0; min-height: 0; height: auto; aspect-ratio: 16 / 10; }
