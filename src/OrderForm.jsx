@@ -102,7 +102,7 @@ export default function OrderForm({ lines, total, setQty, sentOrder, onSent }) {
       <fieldset className="order-grid" disabled={sending}>
         <div className="summary" id="order-items" tabIndex={-1}>
           {lines.length === 0 ? (
-            <p className="empty">Nothing here yet. <a href="#vegetables">Choose your vegetables</a> and they’ll appear here.</p>
+            <p className="empty">Nothing here yet. <a href="#vegetables">Choose your produce</a> and they’ll appear here.</p>
           ) : (
             <>
               <ul className="lines">

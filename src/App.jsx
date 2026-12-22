@@ -53,7 +53,7 @@ export default function App() {
         <a className="brand" href="#top">{farm.name}</a>
         <nav aria-label="Main">
           <a className="nav-extra" href="#about">About</a>
-          <a href="#vegetables">Vegetables</a>
+          <a href="#vegetables">Produce</a>
           <a href="#order">Order</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -63,9 +63,9 @@ export default function App() {
         <section className="hero">
           <img src={photo('hero.jpg')} alt="" width="1920" height="1080" fetchPriority="high" />
           <div className="hero-text">
-            <h1>Vegetables from {farm.name}</h1>
+            <h1>Fresh produce from {farm.name}</h1>
             <p>Pick what you need and send us your order. You don’t need an account, and you don’t pay online.</p>
-            <a className="button" href="#vegetables">Choose vegetables</a>
+            <a className="button" href="#vegetables">Choose produce</a>
           </div>
         </section>
 
@@ -98,7 +98,7 @@ export default function App() {
         </section>
 
         <section id="vegetables" className="section">
-          <h2>Today’s vegetables</h2>
+          <h2>Fresh produce</h2>
           <ul className="products">
             {products.filter((p) => p.group !== 'flowers').map((p) => (
               <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} />
@@ -178,7 +178,7 @@ export default function App() {
 
       {lines.length > 0 && (
         <a className="order-bar" href="#order">
-          <span>{lines.length === 1 ? `${lines[0].name}, ${amount(lines[0].qty, lines[0].unit)}` : `${lines.length} vegetables`}</span>
+          <span>{lines.length === 1 ? `${lines[0].name}, ${amount(lines[0].qty, lines[0].unit)}` : `${lines.length} items`}</span>
           <strong>{money(total)}</strong>
           <span className="order-bar-action">Review order</span>
         </a>

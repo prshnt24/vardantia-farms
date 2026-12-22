@@ -102,7 +102,7 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
   line-height: 1.2;
 }
 .tag strong { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
-.product-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; margin-top: 1.1rem; min-height: 3.25rem; }
+.product-row { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-top: 1.1rem; min-height: 3.25rem; }
 .product h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .stock { font-size: 0.95rem; }
 .stock-available { color: var(--leaf-dark); }
