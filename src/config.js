@@ -11,7 +11,7 @@ export const farm = {
 
   // Free key from https://web3forms.com. Orders are emailed to the address
   // you used to create the key. The key is designed to be public.
-  web3formsKey: '', // REPLACE
+  web3formsKey: '21e7121f-6c98-4401-a3b7-3e8505964ccd',
 
   // Used to format prices, e.g. 'INR' + 'en-IN', or 'NZD' + 'en-NZ'.
   currency: 'NZD',
