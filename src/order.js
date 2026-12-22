@@ -51,6 +51,13 @@ export const orderMailto = (order) =>
     orderText(order).replaceAll('\n', '\r\n'),
   )}`
 
+const whatsappDigits = farm.whatsapp.replace(/\D/g, '')
+
+export const whatsappLink = (text = '') =>
+  `https://wa.me/${whatsappDigits}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+
+export const orderWhatsapp = (order) => whatsappLink(`Hi ${farm.name}, I'd like to place this order.\n\n${orderText(order)}`)
+
 // Resolves only when the email service has accepted the order.
 export async function sendOrder(order, botcheck) {
   if (!farm.web3formsKey) throw new Error('web3formsKey is not set in src/config.js')

@@ -140,7 +140,13 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
 .failed p + p { margin-top: 0.5rem; }
 .confirmation { max-width: 40rem; }
 .confirmation > p, .confirmation > ul { margin-top: 1rem; }
-.confirmation .button { margin-top: 1.5rem; }
+.wa-prompt { margin-top: 1.5rem; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+.confirmation .actions { margin-top: 0.75rem; }
+.button-wa { background: #1a7f4b; }
+.button-wa:hover { background: #146b3e; }
+.button-quiet { background: transparent; color: var(--ink); border: 1px solid var(--ink-soft); }
+.button-quiet:hover { background: var(--paper); }
 
 /* Flowers */
 .flowers { padding-top: 0; }

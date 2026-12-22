@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { farm } from './config.js'
-import { amount, money, newReference, orderMailto, sendOrder } from './order.js'
+import { amount, money, newReference, orderMailto, orderWhatsapp, sendOrder } from './order.js'
 import Stepper from './Stepper.jsx'
 
 const emptyCustomer = { name: '', phone: '', email: '', notes: '' }
@@ -47,7 +47,11 @@ function Confirmation({ order }) {
       </ul>
       <p className="total"><span>Total</span><strong>{money(order.total)}</strong></p>
       <p>Need to change something? Call {farm.phone} and mention your order number.</p>
-      <a className="button" href="#vegetables">Start another order</a>
+      <p className="wa-prompt">Want us to see it sooner? Send a copy straight to our WhatsApp.</p>
+      <div className="actions">
+        <a className="button button-wa" href={orderWhatsapp(order)} target="_blank" rel="noreferrer">Send a copy on WhatsApp</a>
+        <a className="button button-quiet" href="#vegetables">Start another order</a>
+      </div>
     </div>
   )
 }
@@ -131,7 +135,10 @@ export default function OrderForm({ lines, total, setQty, sentOrder, onSent }) {
           {failedOrder && (
             <div className="failed" role="alert">
               <p><strong>Your order wasn’t sent.</strong> Check your connection and try again, or send it another way:</p>
-              <p><a href={orderMailto(failedOrder)}>Email this order</a> or call {farm.phone}.</p>
+              <p>
+                <a href={orderWhatsapp(failedOrder)} target="_blank" rel="noreferrer">Send this order on WhatsApp</a>,{' '}
+                <a href={orderMailto(failedOrder)}>email it</a>, or call {farm.phone}.
+              </p>
             </div>
           )}
         </div>

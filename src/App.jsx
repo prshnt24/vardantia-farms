@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { farm } from './config.js'
 import { products } from './products.js'
-import { amount, money, orderLines, orderTotal } from './order.js'
+import { amount, money, orderLines, orderTotal, whatsappLink } from './order.js'
 import OrderForm from './OrderForm.jsx'
 import Stepper from './Stepper.jsx'
 
@@ -162,6 +162,10 @@ export default function App() {
             <div>
               <dt>Phone</dt>
               <dd><a href={telLink}>{farm.phone}</a></dd>
+            </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd><a href={whatsappLink()} target="_blank" rel="noreferrer">Message us</a></dd>
             </div>
             <div>
               <dt>Email</dt>

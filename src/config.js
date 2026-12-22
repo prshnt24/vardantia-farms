@@ -6,6 +6,7 @@ export const farm = {
 
   // Shown in the Contact section and used for the "call" and "email" links.
   phone: '+64 21 107 3237',
+  whatsapp: '+64 21 107 3237', // the number customers message on WhatsApp
   email: 'verdantiafarms.nz@gmail.com',
   contactHours: 'Monday to Saturday, 9 am to 6 pm', // REPLACE if different
 
