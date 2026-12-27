@@ -4,6 +4,7 @@
 // unit:         what the price is for: 'kg', 'bunch', 'piece' ...
 // step:         how much each press of + adds
 // photo:        a file in public/photos
+// large:        optional bigger photo in public/photos, shown when a customer taps the photo
 // group:        'flowers' or 'gifts' shows the item in that section (leave out for produce)
 
 export const products = [
@@ -23,9 +24,9 @@ export const products = [
   { id: 'pak-choi', name: 'Pak choi', price: 3, unit: 'bunch', step: 1, availability: 'available', photo: 'pak-choi.jpg' },
   { id: 'avocado', name: 'Avocados', price: 2.5, unit: 'piece', step: 1, availability: 'available', photo: 'avocado.jpg' },
   { id: 'strawberry', name: 'Strawberries', price: 6, unit: 'punnet', step: 1, availability: 'available', photo: 'strawberry.jpg' },
-  { id: 'bouquet-1', group: 'flowers', name: 'Pink dahlia bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-1.jpg' },
-  { id: 'bouquet-2', group: 'flowers', name: 'Magenta dahlia bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-2.jpg' },
-  { id: 'bouquet-3', group: 'flowers', name: 'White agapanthus bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-3.jpg' },
-  { id: 'bouquet-4', group: 'flowers', name: 'Yellow alstroemeria bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-4.jpg' },
-  { id: 'gift-bottle-mini', group: 'gifts', name: 'Mini floral gift bottle', price: 25, unit: 'bottle', step: 1, availability: 'available', photo: 'gift-bottle-mini.jpg' },
+  { id: 'bouquet-1', group: 'flowers', name: 'Pink dahlia bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-1.jpg', large: 'flowers-1-large.jpg' },
+  { id: 'bouquet-2', group: 'flowers', name: 'Magenta dahlia bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-2.jpg', large: 'flowers-2-large.jpg' },
+  { id: 'bouquet-3', group: 'flowers', name: 'White agapanthus bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-3.jpg', large: 'flowers-3-large.jpg' },
+  { id: 'bouquet-4', group: 'flowers', name: 'Yellow alstroemeria bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-4.jpg', large: 'flowers-4-large.jpg' },
+  { id: 'gift-bottle-mini', group: 'gifts', name: 'Mini floral gift bottle', price: 25, unit: 'bottle', step: 1, availability: 'available', photo: 'gift-bottle-mini.jpg', large: 'gift-bottle-mini-large.jpg' },
 ]

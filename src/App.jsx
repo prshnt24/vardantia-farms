@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { farm } from './config.js'
 import { products } from './products.js'
 import { amount, money, orderLines, orderTotal, whatsappLink } from './order.js'
@@ -9,13 +9,50 @@ const telLink = `tel:${farm.phone.replace(/[^+\d]/g, '')}`
 const photo = (file) => `${import.meta.env.BASE_URL}photos/${file}`
 const availabilityText = { available: 'Available', limited: 'Limited stock', out: 'Out of stock' }
 
-function Product({ product, qty, onChange }) {
+function Lightbox({ product, onClose }) {
+  const dialog = useRef(null)
+  useEffect(() => {
+    dialog.current.showModal()
+  }, [])
+  return (
+    <dialog
+      ref={dialog}
+      className="lightbox"
+      onClose={onClose}
+      onClick={(e) => e.target === dialog.current && dialog.current.close()}
+    >
+      <div className="lightbox-body">
+        <img src={photo(product.large)} alt={product.name} />
+        <p>
+          {product.name}, <strong>{money(product.price)}</strong> per {product.unit}
+        </p>
+        <button type="button" className="lightbox-close" onClick={() => dialog.current.close()} aria-label="Close photo">
+          ×
+        </button>
+      </div>
+    </dialog>
+  )
+}
+
+function Product({ product, qty, onChange, onZoom }) {
   const { name, price, unit, availability } = product
   const out = availability === 'out'
   return (
     <li className={`product ${out ? 'is-out' : ''}`}>
       <div className="product-photo">
-        <img src={photo(product.photo)} alt={name} width="720" height={product.group ? 900 : 540} loading="lazy" />
+        {product.large ? (
+          <button type="button" className="photo-button" onClick={() => onZoom(product)} aria-label={`View a larger photo of ${name}`}>
+            <img src={photo(product.photo)} alt="" width="720" height={product.group ? 900 : 540} loading="lazy" />
+            <span className="zoom-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <circle cx="10.5" cy="10.5" r="6" />
+                <path d="M15 15l5 5M10.5 8v5M8 10.5h5" />
+              </svg>
+            </span>
+          </button>
+        ) : (
+          <img src={photo(product.photo)} alt={name} width="720" height={product.group ? 900 : 540} loading="lazy" />
+        )}
         <p className="tag">
           <strong>{money(price)}</strong> <span>per {unit}</span>
         </p>
@@ -34,6 +71,7 @@ function Product({ product, qty, onChange }) {
 export default function App() {
   const [quantities, setQuantities] = useState({})
   const [sentOrder, setSentOrder] = useState(null)
+  const [zoomed, setZoomed] = useState(null)
 
   const lines = orderLines(products, quantities)
   const total = orderTotal(lines)
@@ -101,7 +139,7 @@ export default function App() {
           <h2>Fresh produce</h2>
           <ul className="products">
             {products.filter((p) => !p.group).map((p) => (
-              <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} />
+              <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} onZoom={setZoomed} />
             ))}
           </ul>
         </section>
@@ -114,7 +152,7 @@ export default function App() {
           </p>
           <ul className="products">
             {products.filter((p) => p.group === 'flowers').map((p) => (
-              <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} />
+              <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} onZoom={setZoomed} />
             ))}
           </ul>
         </section>
@@ -124,7 +162,7 @@ export default function App() {
           <p className="flowers-intro">A little bottle filled with fresh, handpicked flowers, ready to give as a gift.</p>
           <ul className="products">
             {products.filter((p) => p.group === 'gifts').map((p) => (
-              <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} />
+              <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} onZoom={setZoomed} />
             ))}
           </ul>
         </section>
@@ -189,6 +227,8 @@ export default function App() {
           <p className="copyright">© {new Date().getFullYear()} {farm.name}</p>
         </div>
       </footer>
+
+      {zoomed && <Lightbox product={zoomed} onClose={() => setZoomed(null)} />}
 
       {lines.length > 0 && (
         <a className="order-bar" href="#order">
