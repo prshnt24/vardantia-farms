@@ -15,7 +15,7 @@ function Product({ product, qty, onChange }) {
   return (
     <li className={`product ${out ? 'is-out' : ''}`}>
       <div className="product-photo">
-        <img src={photo(product.photo)} alt={name} width="720" height={product.group === 'flowers' ? 900 : 540} loading="lazy" />
+        <img src={photo(product.photo)} alt={name} width="720" height={product.group ? 900 : 540} loading="lazy" />
         <p className="tag">
           <strong>{money(price)}</strong> <span>per {unit}</span>
         </p>
@@ -100,7 +100,7 @@ export default function App() {
         <section id="vegetables" className="section">
           <h2>Fresh produce</h2>
           <ul className="products">
-            {products.filter((p) => p.group !== 'flowers').map((p) => (
+            {products.filter((p) => !p.group).map((p) => (
               <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} />
             ))}
           </ul>
@@ -114,6 +114,16 @@ export default function App() {
           </p>
           <ul className="products">
             {products.filter((p) => p.group === 'flowers').map((p) => (
+              <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} />
+            ))}
+          </ul>
+        </section>
+
+        <section id="gifts" className="section flowers">
+          <h2>Floral gift bottles</h2>
+          <p className="flowers-intro">A little bottle filled with fresh, handpicked flowers, ready to give as a gift.</p>
+          <ul className="products">
+            {products.filter((p) => p.group === 'gifts').map((p) => (
               <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} />
             ))}
           </ul>

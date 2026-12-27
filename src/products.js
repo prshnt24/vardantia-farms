@@ -4,7 +4,7 @@
 // unit:         what the price is for: 'kg', 'bunch', 'piece' ...
 // step:         how much each press of + adds
 // photo:        a file in public/photos
-// group:        'flowers' shows the item in the flowers section (leave out for vegetables)
+// group:        'flowers' or 'gifts' shows the item in that section (leave out for produce)
 
 export const products = [
   { id: 'beetroot', name: 'Beetroot', price: 4, unit: 'bunch', step: 1, availability: 'available', photo: 'beetroot.jpg' },
@@ -27,4 +27,5 @@ export const products = [
   { id: 'bouquet-2', group: 'flowers', name: 'Magenta dahlia bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-2.jpg' },
   { id: 'bouquet-3', group: 'flowers', name: 'White agapanthus bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-3.jpg' },
   { id: 'bouquet-4', group: 'flowers', name: 'Yellow alstroemeria bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-4.jpg' },
+  { id: 'gift-bottle-mini', group: 'gifts', name: 'Mini floral gift bottle', price: 25, unit: 'bottle', step: 1, availability: 'available', photo: 'gift-bottle-mini.jpg' },
 ]
