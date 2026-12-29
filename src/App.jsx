@@ -157,15 +157,17 @@ export default function App() {
           </ul>
         </section>
 
-        <section id="gifts" className="section flowers">
-          <h2>Floral gift bottles</h2>
-          <p className="flowers-intro">A little bottle filled with fresh, handpicked flowers, ready to give as a gift.</p>
-          <ul className="products">
-            {products.filter((p) => p.group === 'gifts').map((p) => (
-              <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} onZoom={setZoomed} />
-            ))}
-          </ul>
-        </section>
+        {products.some((p) => p.group === 'gifts') && (
+          <section id="gifts" className="section flowers">
+            <h2>Floral gift bottles</h2>
+            <p className="flowers-intro">A little bottle filled with fresh, handpicked flowers, ready to give as a gift.</p>
+            <ul className="products">
+              {products.filter((p) => p.group === 'gifts').map((p) => (
+                <Product key={p.id} product={p} qty={quantities[p.id] || 0} onChange={(q) => setQty(p.id, q)} onZoom={setZoomed} />
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section id="order" className="order-section">
           <div className="section">

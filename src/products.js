@@ -28,5 +28,4 @@ export const products = [
   { id: 'bouquet-2', group: 'flowers', name: 'Magenta dahlia bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-2.jpg', large: 'flowers-2-large.jpg' },
   { id: 'bouquet-3', group: 'flowers', name: 'White agapanthus bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-3.jpg', large: 'flowers-3-large.jpg' },
   { id: 'bouquet-4', group: 'flowers', name: 'Yellow alstroemeria bouquet', price: 15, unit: 'bouquet', step: 1, availability: 'available', photo: 'flowers-4.jpg', large: 'flowers-4-large.jpg' },
-  { id: 'gift-bottle-mini', group: 'gifts', name: 'Mini floral gift bottle', price: 25, unit: 'bottle', step: 1, availability: 'available', photo: 'gift-bottle-mini.jpg', large: 'gift-bottle-mini-large.jpg' },
 ]
